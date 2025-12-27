@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured Deals & New Arrivals | TechZone Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .main-header {
+            background: #1e293b;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: #3b82f6;
+            font-size: 2.5rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: #3b82f6;
+        }
+        
+        /* Navigation */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.9)), 
+                        url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #cbd5e1;
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .badge-new {
+            background: #10b981;
+            color: white;
+        }
+        
+        .badge-sale {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .badge-featured {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .section-title {
+            color: #1e40af;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-name {
+            color: #1e293b;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .product-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            color: #1e293b;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .product-price .old-price {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ef4444;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .product-button {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .product-button:hover {
+            background: #3b82f6;
+        }
+        
+        /* Countdown Timer */
+        .countdown-timer {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .timer-title {
+            color: #92400e;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .timer-unit {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            min-width: 70px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .timer-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        
+        .timer-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+        
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .promo-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .promo-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: #1e293b;
+            color: white;
+            padding: 50px 0 25px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3b82f6;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: #3b82f6;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .page-header {
+                padding: 60px 20px;
+            }
+            
+            .page-title {
+                font-size: 2.3rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .timer-display {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-unit {
+                min-width: 60px;
+                padding: 10px;
+            }
+            
+            .timer-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="logo-text">Tech<span>Zone</span></div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                   <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="products.html" class="nav-link">Products</a></li>
+                    <li><a href="categories.html" class="nav-link active">Categories</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="new.html" class="nav-link">New Arrivals</a></li>
+                    <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Featured Deals & New Arrivals</h1>
+            <p class="page-subtitle">Discover our latest products and exclusive discounts on premium electronics</p>
+        </div>
+    </section>
+    
+    <main class="container">
+        <!-- Flash Sale Countdown -->
+        <div class="countdown-timer">
+            <div class="timer-title">⚡ FLASH SALE ENDS IN:</div>
+            <div class="timer-display">
+                <div class="timer-unit">
+                    <div class="timer-number">02</div>
+                    <div class="timer-label">Days</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-number">12</div>
+                    <div class="timer-label">Hours</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-number">45</div>
+                    <div class="timer-label">Minutes</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-number">30</div>
+                    <div class="timer-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- New Arrivals Section -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">🔥 New Arrivals</h2>
+                <span class="badge badge-new">Just Released</span>
+            </div>
+            
+            <div class="products-grid">
+                <!-- New Arrival 1 -->
+                <div class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtUpoOtjNET-cwK386WZHMrboMzxywnMaRGQ&s" alt="PhoneValue A55" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">PhoneValue A55</h3>
+                        <p class="product-description">New budget smartphone with 6.5" display, 48MP camera, and 5000mAh battery. Just released this month!</p>
+                        <div class="product-price">$299 <span class="old-price">$349</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- New Arrival 2 -->
+                <div class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <img src="https://cdn.mos.cms.futurecdn.net/GKHx4cfRDWskFZNoC9GzhD.jpg" alt="TabPro 12.9" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">TabPro 12.9" 2023 Edition</h3>
+                        <p class="product-description">Latest professional tablet with M2 chip, OLED display, and improved stylus support. Released last week.</p>
+                        <div class="product-price">$899 <span class="old-price">$1,099</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- New Arrival 3 -->
+                <div class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <img src="https://s.yimg.com/ny/api/res/1.2/gBJ6SkmQUQ8AW.b9wqyMGQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTk2MA--/https://media.zenfs.com/en/android_police_756/90ffed9a910478ad262c14103db33c66" alt="SmartWatch Pro 2" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">SmartWatch Pro 2</h3>
+                        <p class="product-description">New generation smartwatch with advanced health monitoring and 7-day battery life. Just launched!</p>
+                        <div class="product-price">$399 <span class="old-price">$449</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- New Arrival 4 -->
+                <div class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <img src="https://cdn.xingosoftware.com/audioxpress/images/fetch/dpr_1/https%3A%2F%2Faudioxpress.com%2Fassets%2Fupload%2Fimages%2F1%2F20240715154753_Samsung-Buds3-Buds3Pro-TWeb.jpg" alt="SoundBuds Pro 3" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">SoundBuds Pro 3</h3>
+                        <p class="product-description">New wireless earbuds with improved noise cancellation and 30-hour battery. Latest audio technology.</p>
+                        <div class="product-price">$199 <span class="old-price">$249</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+            <h3 class="promo-title">🎉 Limited Time Offer</h3>
+            <p class="promo-text">Get FREE expedited shipping on all orders over $299. Use code: TECHDEAL23</p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Offer valid until October 31, 2023</p>
+        </div>
+        
+        <!-- Featured Deals Section -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">💥 Featured Deals</h2>
+                <span class="badge badge-sale">Limited Time</span>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Deal 1 -->
+                <div class="product-card">
+                    <div class="discount-badge">-25%</div>
+                    <span class="badge badge-sale">Sale</span>
+                    <img src="https://wekome.in/cdn/shop/files/2ncSS75916df25c7c49d49105e4230a9679ffa.webp?v=1718617199&width=1445" alt="ProGamer XTreme" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">ProGamer XTreme</h3>
+                        <p class="product-description">High-performance gaming laptop with RTX 4070. Limited time discount on this premium gaming machine.</p>
+                        <div class="product-price">$1,899 <span class="old-price">$2,199</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Deal 2 -->
+                <div class="product-card">
+                    <div class="discount-badge">-30%</div>
+                    <span class="badge badge-sale">Sale</span>
+                    <img src="https://www.pcrichard.com/dw/image/v2/BFXM_PRD/on/demandware.static/-/Sites-pcrichard-master-product-catalog/default/dw87e32a03/images/hires/AZ4_DGUNL-7012.jpg?sw=800&sh=800&sm=fit" alt="GameStation Pro" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">GameStation Pro Bundle</h3>
+                        <p class="product-description">Console + 2 controllers + 3 games. Limited bundle offer while supplies last!</p>
+                        <div class="product-price">$499 <span class="old-price">$699</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Deal 3 -->
+                <div class="product-card">
+                    <div class="discount-badge">-20%</div>
+                    <span class="badge badge-sale">Sale</span>
+                    <img src="https://www.pcrichard.com/dw/image/v2/BFXM_PRD/on/demandware.static/-/Sites-pcrichard-master-product-catalog/default/dw87e32a03/images/hires/AZ4_DGUNL-7012.jpg?sw=800&sh=800&sm=fit" alt="SkyDrone Pro 4K" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">SkyDrone Pro 4K</h3>
+                        <p class="product-description">Professional drone with 4K camera. Special weekend sale price!</p>
+                        <div class="product-price">$899 <span class="old-price">$999</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Deal 4 -->
+                <div class="product-card">
+                    <div class="discount-badge">-40%</div>
+                    <span class="badge badge-sale">Clearance</span>
+                    <img src="https://m.media-amazon.com/images/I/61gnvIuWYKL.jpg" alt="FastDrive SSD 2TB" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">FastDrive SSD 2TB</h3>
+                        <p class="product-description">High-speed external SSD. Clearance sale on previous model!</p>
+                        <div class="product-price">$249 <span class="old-price">$299</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Featured Products -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">⭐ Featured Products</h2>
+                <span class="badge badge-featured">Editor's Choice</span>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Featured 1 -->
+                <div class="product-card">
+                    <span class="badge badge-featured">Featured</span>
+                    <img src="https://phonemax.com/cdn/shop/files/PhonemaxM3Pro_1.jpg?v=1729576962&width=2048" alt="PhoneMax Pro 14" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">PhoneMax Pro 14</h3>
+                        <p class="product-description">Our best-selling flagship smartphone. Editor's choice for premium mobile experience.</p>
+                        <div class="product-price">$999 <span class="old-price">$1,199</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Featured 2 -->
+                <div class="product-card">
+                    <span class="badge badge-featured">Featured</span>
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="SlimBook Air" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">SlimBook Air</h3>
+                        <p class="product-description">Most popular ultrabook. Perfect balance of performance and portability.</p>
+                        <div class="product-price">$1,299 <span class="old-price">$1,499</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Featured 3 -->
+                <div class="product-card">
+                    <span class="badge badge-featured">Featured</span>
+                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="ProWork Station" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">ProWork Station</h3>
+                        <p class="product-description">Professional choice for creators and developers. Top-rated workstation.</p>
+                        <div class="product-price">$2,499 <span class="old-price">$2,899</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Featured 4 -->
+                <div class="product-card">
+                    <span class="badge badge-featured">Featured</span>
+                    <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="FlexConvert Pro" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-name">FlexConvert Pro</h3>
+                        <p class="product-description">Versatile 2-in-1 laptop. Customer favorite for flexibility and performance.</p>
+                        <div class="product-price">$999 <span class="old-price">$1,199</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Limited Promotions -->
+        <div class="promo-banner" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+            <h3 class="promo-title">🎁 Exclusive Bundle Deals</h3>
+            <p class="promo-text">Save up to $300 with our limited-time tech bundles. Perfect for students and professionals!</p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Available while stock lasts. No code required.</p>
+        </div>
+    </main>
+    
+     <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechZone</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 20px;">Your trusted partner for premium electronics and tech accessories since 2015. We bring innovation to your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="categories.html#smartphone">Smartphones</a></li>
+                        <li><a href="categories.html#laptop">Laptops</a></li>
+                        <li><a href="categories.html#tablet">Tablets</a></li>
+                        <li><a href="categories.html#gaming">Gaming</a></li>
+                        <li><a href="categories.html#audio">Audio</a></li>
+                        <li><a href="categories.html#wearables">Wearables</a></li>
+                        <li><a href="categories.html#accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Warranty</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Store Locations</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Product Manuals</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 TechZone. All rights reserved. | Premium Electronics Store | 123 Tech Street, San Francisco, CA 94107</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

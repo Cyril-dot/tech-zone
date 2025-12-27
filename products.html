@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | TechZone Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .main-header {
+            background: #1e293b;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: #3b82f6;
+            font-size: 2.5rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: #3b82f6;
+        }
+        
+        /* Navigation */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.9)), 
+                        url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #cbd5e1;
+        }
+        
+        /* Products Section */
+        .products-section {
+            padding: 40px 0;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .products-title {
+            color: #1e40af;
+            font-size: 1.8rem;
+        }
+        
+        .product-count {
+            color: #64748b;
+            font-size: 1rem;
+        }
+        
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-category {
+            color: #3b82f6;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .product-name {
+            color: #1e293b;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .product-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-price {
+            color: #1e293b;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .product-price .old-price {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .product-rating {
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .product-button {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .product-button:hover {
+            background: #3b82f6;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: #1e293b;
+            color: white;
+            padding: 50px 0 25px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3b82f6;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: #3b82f6;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .page-header {
+                padding: 60px 20px;
+            }
+            
+            .page-title {
+                font-size: 2.3rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="logo-text">Tech<span>Zone</span></div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="products.html" class="nav-link">Products</a></li>
+                    <li><a href="categories.html" class="nav-link active">Categories</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="new.html" class="nav-link">New Arrivals</a></li>
+                    <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Our Products</h1>
+            <p class="page-subtitle">Discover our extensive collection of premium electronics and tech accessories</p>
+        </div>
+    </section>
+    
+    <main class="container">
+        <section class="products-section">
+            <div class="products-header">
+                <h2 class="products-title">Available Products</h2>
+                <p class="product-count">Showing 18 products</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="PhoneMax Pro 14" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Smartphones</span>
+                        <h3 class="product-name">PhoneMax Pro 14</h3>
+                        <p class="product-description">Latest flagship with 6.7" OLED display, 48MP triple camera, 5G connectivity, and all-day battery.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$999 <span class="old-price">$1,199</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="ProGamer XTreme" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Laptops</span>
+                        <h3 class="product-name">ProGamer XTreme</h3>
+                        <p class="product-description">High-performance gaming laptop with RTX 4070, 32GB RAM, 1TB SSD, and 240Hz display.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-price">$1,899 <span class="old-price">$2,199</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://www.techspot.com/images/products/2016/tablets/org/2016-03-23-product-5.jpg" alt="TabPro 12.9" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Tablets</span>
+                        <h3 class="product-name">TabPro 12.9"</h3>
+                        <p class="product-description">Professional tablet with OLED display, stylus support, and powerful processor for creative work.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$899 <span class="old-price">$1,099</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="GameStation Pro" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Gaming</span>
+                        <h3 class="product-name">GameStation Pro</h3>
+                        <p class="product-description">Next-gen gaming console with 4K gaming, ray tracing, and 1TB SSD storage for immersive gameplay.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-price">$499 <span class="old-price">$549</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="SoundBuds Pro 3" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Audio</span>
+                        <h3 class="product-name">SoundBuds Pro 3</h3>
+                        <p class="product-description">Premium wireless earbuds with active noise cancellation, 30-hour battery, and water resistance.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-price">$199 <span class="old-price">$249</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="SmartWatch Pro 2" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Wearables</span>
+                        <h3 class="product-name">SmartWatch Pro 2</h3>
+                        <p class="product-description">Advanced smartwatch with health monitoring, GPS, LTE connectivity, and 7-day battery life.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$399 <span class="old-price">$449</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Smart Speaker Max" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Accessories</span>
+                        <h3 class="product-name">Smart Speaker Max</h3>
+                        <p class="product-description">Voice-controlled smart speaker with premium audio quality and smart home integration.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$199 <span class="old-price">$229</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="SlimBook Air" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Laptops</span>
+                        <h3 class="product-name">SlimBook Air</h3>
+                        <p class="product-description">Ultra-thin and lightweight laptop with 14" 4K display, 16GB RAM, and all-day battery life.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$1,299 <span class="old-price">$1,499</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 9 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="TabMini 8.3" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Tablets</span>
+                        <h3 class="product-name">TabMini 8.3"</h3>
+                        <p class="product-description">Compact tablet perfect for reading, media consumption, and light productivity tasks.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <div class="product-price">$399 <span class="old-price">$499</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 10 -->
+                <div class="product-card">
+                    <img src="https://mixed-reality.co.za/wp-content/uploads/2024/10/meta-quest-3-128-gb-immersive-vr-experience-pi-11.jpg" alt="VR Experience Pro" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Gaming</span>
+                        <h3 class="product-name">VR Experience Pro</h3>
+                        <p class="product-description">High-end VR headset with 4K per eye resolution, 120Hz refresh rate, and full room tracking.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$699 <span class="old-price">$799</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 11 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Studio Headphones X" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Audio</span>
+                        <h3 class="product-name">Studio Headphones X</h3>
+                        <p class="product-description">Professional over-ear headphones with premium sound quality and comfortable memory foam earcups.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$299 <span class="old-price">$349</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 12 -->
+                <div class="product-card">
+                    <img src="https://img.myipadbox.com/upload/store/product_l/EDA006404215B.jpg" alt="FitTrack Band Pro" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Wearables</span>
+                        <h3 class="product-name">FitTrack Band Pro</h3>
+                        <p class="product-description">Fitness tracker with heart rate monitoring, sleep tracking, SpO2 sensor, and 14-day battery.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <div class="product-price">$129 <span class="old-price">$149</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 13 -->
+                <div class="product-card">
+                    <img src="https://dmau.imgix.net/media/catalog/product/p/o/powerwave_premium_gaming_bundle.jpg?auto=compress&auto=format&fill-color=FFFFFF&fit=fill&fill=solid&w=496&h=279" alt="Gaming Bundle Kit" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Accessories</span>
+                        <h3 class="product-name">Gaming Bundle Kit</h3>
+                        <p class="product-description">Complete gaming setup with mechanical keyboard, gaming mouse, headset, and mousepad.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <div class="product-price">$249 <span class="old-price">$329</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 14 -->
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/I/61gnvIuWYKL.jpg" alt="FastDrive SSD 2TB" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Accessories</span>
+                        <h3 class="product-name">FastDrive SSD 2TB</h3>
+                        <p class="product-description">High-speed external SSD with 2TB capacity, USB-C connectivity, and rugged design.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-price">$249 <span class="old-price">$299</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 15 -->
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/I/71zZaz20t8L._AC_SL1500_.jpg" alt="SkyDrone Pro 4K" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Accessories</span>
+                        <h3 class="product-name">SkyDrone Pro 4K</h3>
+                        <p class="product-description">Professional drone with 4K camera, 30-minute flight time, and obstacle avoidance system.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$899 <span class="old-price">$999</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 16 -->
+                <div class="product-card">
+                    <img src="https://images.samsung.com/sa_en/smartphones/galaxy-z-fold3-5g/buy/zfold3_carousel_multitasking_kv_mo.jpg?imbypass=true" alt="FoldFlex Z3" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Smartphones</span>
+                        <h3 class="product-name">FoldFlex Z3</h3>
+                        <p class="product-description">Innovative foldable smartphone with 7.6" main display, multitasking features, and 120Hz refresh rate.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <div class="product-price">$1,599 <span class="old-price">$1,799</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 17 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="ProWork Station" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Laptops</span>
+                        <h3 class="product-name">ProWork Station</h3>
+                        <p class="product-description">Professional workstation with Intel i9 processor, 64GB RAM, 2TB SSD, and dedicated graphics.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-price">$2,499 <span class="old-price">$2,899</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Product 18 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="UltraWide Pro 34" class="product-image">
+                    <div class="product-content">
+                        <span class="product-category">Accessories</span>
+                        <h3 class="product-name">UltraWide Pro 34"</h3>
+                        <p class="product-description">34-inch curved ultrawide monitor with 144Hz refresh rate and HDR support for immersive experience.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">$599 <span class="old-price">$749</span></div>
+                        <button class="product-button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+    </main>
+    
+     <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechZone</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 20px;">Your trusted partner for premium electronics and tech accessories since 2015. We bring innovation to your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="categories.html#smartphone">Smartphones</a></li>
+                        <li><a href="categories.html#laptop">Laptops</a></li>
+                        <li><a href="categories.html#tablet">Tablets</a></li>
+                        <li><a href="categories.html#gaming">Gaming</a></li>
+                        <li><a href="categories.html#audio">Audio</a></li>
+                        <li><a href="categories.html#wearables">Wearables</a></li>
+                        <li><a href="categories.html#accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Warranty</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Store Locations</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Product Manuals</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 TechZone. All rights reserved. | Premium Electronics Store | 123 Tech Street, San Francisco, CA 94107</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

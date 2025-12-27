@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews | TechZone Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .main-header {
+            background: #1e293b;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: #3b82f6;
+            font-size: 2.5rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: #3b82f6;
+        }
+        
+        /* Navigation */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        
+        .nav-link.active {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Review Stats Banner */
+        .stats-banner {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            color: #1e40af;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-text {
+            color: #64748b;
+            font-size: 1rem;
+        }
+        
+        .rating-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+        }
+        
+        /* Testimonials Grid */
+        .testimonials-section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            color: #1e40af;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .review-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .reviewer-details h4 {
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .reviewer-details p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .review-rating {
+            color: #fbbf24;
+            font-size: 1.1rem;
+        }
+        
+        .review-content {
+            color: #4b5563;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .review-product {
+            background: #f1f5f9;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        
+        .product-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Review Form */
+        .review-form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .form-title {
+            color: #1e40af;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #f8fafc;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .rating-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .rating-star {
+            font-size: 1.8rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .rating-star:hover,
+        .rating-star.active {
+            color: #fbbf24;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Verification Badge */
+        .verification-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+        
+        .badge-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: #1e293b;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3b82f6;
+            display: inline-block;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3b82f6;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #334155;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: #3b82f6;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .page-header {
+                padding: 60px 20px;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-banner, .review-form-section {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 1.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="logo-text">Tech<span>Zone</span></div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="products.html" class="nav-link">Products</a></li>
+                    <li><a href="categories.html" class="nav-link">Categories</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="reviews.html" class="nav-link active">Reviews</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Customer Reviews</h1>
+            <p class="page-subtitle">See what our customers are saying about their TechZone experience</p>
+        </div>
+    </section>
+    
+    <main class="container">
+        <!-- Review Stats -->
+        <div class="stats-banner">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">4.8</span>
+                    <div class="rating-display">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-text">Average Rating</div>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">2,847</span>
+                    <div class="stat-text">Verified Reviews</div>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <div class="stat-text">Recommend TechZone</div>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">24h</span>
+                    <div class="stat-text">Avg. Response Time</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <h2 class="section-title">What Our Customers Say</h2>
+            
+            <div class="testimonials-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">MJ</div>
+                            <div class="reviewer-details">
+                                <h4>Michael Johnson</h4>
+                                <p>Verified Purchase • October 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "I've been shopping with TechZone for three years now, and they consistently deliver exceptional products and service. My recent ProGamer XTreme purchase was seamless, and the performance is outstanding for both gaming and work."
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">ProGamer XTreme Gaming Laptop</a>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">SR</div>
+                            <div class="reviewer-details">
+                                <h4>Sarah Rodriguez</h4>
+                                <p>Business Customer • September 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "As a small business owner, I needed reliable equipment for my team. TechZone provided excellent recommendations and bulk pricing. The SlimBook Air laptops have been perfect for our needs - lightweight yet powerful."
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">SlimBook Air Ultrabook (x8)</a>
+                    </div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">TK</div>
+                            <div class="reviewer-details">
+                                <h4>Thomas Kim</h4>
+                                <p>Professional Gamer • August 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "The gaming bundle was an incredible value! Everything from the mechanical keyboard to the gaming headset is top quality. TechZone's customer support helped me configure everything perfectly for competitive gaming."
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">Complete Gaming Bundle Kit</a>
+                    </div>
+                </div>
+                
+                <!-- Review 4 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">AL</div>
+                            <div class="reviewer-details">
+                                <h4>Alexandra Lee</h4>
+                                <p>Video Editor • October 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "After disappointing experiences with other retailers, TechZone was a breath of fresh air. The ProWork Station handles 4K video editing effortlessly. Their warranty and support gave me complete peace of mind."
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">ProWork Station Laptop</a>
+                    </div>
+                </div>
+                
+                <!-- Review 5 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">EC</div>
+                            <div class="reviewer-details">
+                                <h4>Emma Chen</h4>
+                                <p>Student • September 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "As a student on a budget, I was nervous about buying electronics online. TechZone made it easy with their student discount and the TabPro tablet has been perfect for note-taking and studying. Delivery was faster than expected too!"
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">TabPro 12.9" Tablet</a>
+                    </div>
+                </div>
+                
+                <!-- Review 6 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">DW</div>
+                            <div class="reviewer-details">
+                                <h4>David Wilson</h4>
+                                <p>Parent • August 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "Bought the PhoneMax Pro 14 as a graduation gift for my daughter. TechZone helped me choose the right model and the setup assistance was invaluable. She absolutely loves it and I appreciate the peace of mind with their warranty."
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">PhoneMax Pro 14 Smartphone</a>
+                    </div>
+                </div>
+                
+                <!-- Review 7 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">MG</div>
+                            <div class="reviewer-details">
+                                <h4>Maria Gonzalez</h4>
+                                <p>Teacher • July 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "TechZone's education program helped our school get affordable tablets for the classroom. The KidTab tablets have held up wonderfully with daily student use. Their customer service team was extremely helpful throughout the process."
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">KidTab Edu Tablets (x15)</a>
+                    </div>
+                </div>
+                
+                <!-- Review 8 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">RP</div>
+                            <div class="reviewer-details">
+                                <h4>Robert Park</h4>
+                                <p>Repeat Customer • October 2023</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-content">
+                        "I've purchased multiple devices from TechZone over the years and the consistency in quality and service is impressive. When I had an issue with my smartwatch, they handled the warranty claim quickly and professionally. Highly recommended!"
+                    </p>
+                    
+                    <div class="review-product">
+                        <strong>Product:</strong> <a href="#" class="product-link">SmartWatch Pro 2</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Verification Badge -->
+        <div class="verification-badge">
+            <div class="badge-title">
+                <i class="fas fa-shield-check"></i> Verified Reviews
+            </div>
+            <p>All reviews are from verified customers who have made purchases from TechZone. We maintain the highest standards of authenticity and never post fake or incentivized reviews.</p>
+        </div>
+        
+        <!-- Review Form -->
+        <section class="review-form-section">
+            <h2 class="form-title">Share Your Experience</h2>
+            
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="review-name">Your Name *</label>
+                        <input type="text" id="review-name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="review-email">Email Address *</label>
+                        <input type="email" id="review-email" class="form-control" placeholder="Enter your email address" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Your Rating *</label>
+                    <div class="rating-selector">
+                        <span class="rating-star"><i class="far fa-star"></i></span>
+                        <span class="rating-star"><i class="far fa-star"></i></span>
+                        <span class="rating-star"><i class="far fa-star"></i></span>
+                        <span class="rating-star"><i class="far fa-star"></i></span>
+                        <span class="rating-star"><i class="far fa-star"></i></span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="review-title">Review Title *</label>
+                    <input type="text" id="review-title" class="form-control" placeholder="Brief summary of your experience" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="review-product">Product Purchased (Optional)</label>
+                    <input type="text" id="review-product" class="form-control" placeholder="Which product did you purchase?">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="review-text">Your Review *</label>
+                    <textarea id="review-text" class="form-control" placeholder="Share your detailed experience with TechZone..." rows="6" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Review</button>
+            </form>
+            
+            <p style="color: #64748b; font-size: 0.9rem; margin-top: 25px; text-align: center;">
+                By submitting a review, you agree to our review guidelines. All reviews are moderated before publication to ensure authenticity.
+            </p>
+        </section>
+    </main>
+    
+      <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechZone</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 20px;">Your trusted partner for premium electronics and tech accessories since 2015. We bring innovation to your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="categories.html#smartphone">Smartphones</a></li>
+                        <li><a href="categories.html#laptop">Laptops</a></li>
+                        <li><a href="categories.html#tablet">Tablets</a></li>
+                        <li><a href="categories.html#gaming">Gaming</a></li>
+                        <li><a href="categories.html#audio">Audio</a></li>
+                        <li><a href="categories.html#wearables">Wearables</a></li>
+                        <li><a href="categories.html#accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Warranty</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Store Locations</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Product Manuals</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 TechZone. All rights reserved. | Premium Electronics Store | 123 Tech Street, San Francisco, CA 94107</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
